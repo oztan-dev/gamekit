@@ -16,6 +16,8 @@ A new receipt for the same amount should pay out. An old receipt should stay pai
 
 ## Try a double payment
 
+![Case 01 shows the first duplicate at step 3, with 120 coins instead of 100](docs/media/GameKit-replay.png)
+
 1. Import this repository's project.godot. Open **OZTAN GameKit** in the bottom panel. Enable the plugin in Project Settings if necessary.
 2. Run all 20 cases. Choose **01**, enable fault injection and run the selected case. Step 3 shows **100 expected, 120 actual**. Saving the balance without its delivery record lets a retry pay twice. Disable the fault and rerun.
 3. Press F5 to play **Lantern Post**. Pack three letters and send the boat. Interrupt the payout, reload and repeat the receipt. A single delivery should take you from 80 to 100 coins and stay there. The scene saves to user://lantern_post/. The four D-series scenarios use memory instead.

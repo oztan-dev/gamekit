@@ -12,6 +12,8 @@ godot --headless -s res://tests/lab.gd
 
 ## Reading a price change
 
+![At seed 42 the shopper buys on days 1 and 4 at 100 coins, but only on day 2 at 125 coins](media/GameKit-economy.png)
+
 At seed 42, the first five deposits are 20, 38, 37, 25 and 22. Both versions start with 80 coins. Each day the shopper deposits the income, then buys at most one item if affordable.
 
 | Price | Purchases by day | Earned | Spent | Closing balance | Longest wait |
