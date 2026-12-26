@@ -6,6 +6,10 @@ Find the step where an interrupted save pays a reward twice. Run the same scenar
 
 [Download the plugin](https://github.com/oztan-dev/gamekit/releases/download/v1.0.0/oztan-gamekit-1.0.0.zip) · [Run your first project test](docs/First-test.md) · [Check CI results](https://github.com/oztan-dev/gamekit/actions/workflows/verify.yml)
 
+**Try it without Godot.** [Download the offline demo](https://github.com/oztan-dev/gamekit/raw/refs/heads/main/docs/GameKit-Demo.html) and open the HTML file in your browser. Jump to step 3 and switch from **Faulty save** to **Safe save**. The extra 20 coins disappear. The replay uses recorded Godot outputs. The economy tab runs a JavaScript simulation locally.
+
+[Report a mismatch](https://github.com/oztan-dev/gamekit/issues/new) with the step or the price, seed and duration, plus the expected and observed result. Use synthetic examples and leave out private saves and credentials.
+
 **What happens if a reward arrives twice?** In the [one-file example](examples/first_provider.gd), a wallet starts with 80 coins. Each notification carries 20 coins.
 
 | Receipt sequence | A | A again | B | A again after B |
@@ -62,6 +66,8 @@ python3 tools/package.py
 The verification suite starts and stops its own Godot child processes. It checks the panel, 67 contracts, five mutations, recovery across restarts, the demo, deterministic replay, escaped HTML and a clean plugin installation. Packaging writes a ZIP and SHA-256 file under dist/. The ZIP contains the plugin and license only. Exclude development tools from production exports.
 
 ## Türkçe
+
+**Godot kurmadan dene.** [Çevrimdışı demoyu indir](https://github.com/oztan-dev/gamekit/raw/refs/heads/main/docs/GameKit-Demo.html) ve HTML dosyasını tarayıcıda aç. Üçüncü adımda güvenli kayda geçince fazla 20 altının kaybolduğunu görebilirsin. Ödül testi Godot kayıtlarını kullanır. Ekonomi simülasyonu tarayıcıda çalışır.
 
 Kendi projenizde denemek için [eklenti ZIP’ini](https://github.com/oztan-dev/gamekit/releases/download/v1.0.0/oztan-gamekit-1.0.0.zip) indirin ve [tek dosyalık W01 örneğini](docs/First-test.md) çalıştırın. A, A, B, A sırasıyla gelen dört bildirim iki ayrı ödül vermeli.
 
