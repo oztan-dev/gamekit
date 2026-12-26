@@ -87,3 +87,19 @@ if __name__ == "__main__":
         run("--path", name, "--editor", "--quit")
         log = run("--path", name, "-s", CLI)
         require(json.loads(log.splitlines()[-1])["executions"] == 16, "clean install")
+
+        # Follow the public quickstart using only the release archive and one file.
+        example = (ROOT / "examples/first_provider.gd").read_text(encoding="utf8")
+        provider = Path(name) / "first_provider.gd"
+        provider.write_text(example, encoding="utf8")
+        with (Path(name) / "project.godot").open("a", encoding="utf8") as project:
+            project.write('\n[oztan_gamekit]\nprovider="res://first_provider.gd"\n')
+        run("--path", name, "--editor", "--quit")
+        args = ("--path", name, "-s", CLI, "--", "--case=W01")
+        ok = json.loads(run(*args).splitlines()[-1])["cases"][0]
+        require(ok["passed"] and [s["actual"]["balance"] for s in ok["steps"]]
+                == [100, 100, 120, 120], "first provider installed in clean project")
+        provider.write_text(example.replace("if receipts.has(receipt):", "if false:"), encoding="utf8")
+        bad = json.loads(run(*args, code=1).splitlines()[-1])["cases"][0]
+        require(bad["first_failure"] == 2 and bad["steps"][1]["actual"]["balance"] == 120,
+                "first provider detects a duplicate receipt at step 2")

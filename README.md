@@ -4,6 +4,16 @@ Find the step where an interrupted save pays a reward twice. Run the same scenar
 
 **1.0.0 · Godot 4.8 · GDScript · MIT** · [Türkçe](#türkçe) · [Economy lab](docs/Lab.md) · [Changes](CHANGELOG.md)
 
+[Download the plugin](https://github.com/oztan-dev/gamekit/releases/download/v1.0.0/oztan-gamekit-1.0.0.zip) · [Run your first project test](docs/First-test.md) · [Check CI results](https://github.com/oztan-dev/gamekit/actions/workflows/verify.yml)
+
+**What happens if a reward arrives twice?** In the [one-file example](examples/first_provider.gd), a wallet starts with 80 coins. Each notification carries 20 coins.
+
+| Receipt sequence | A | A again | B | A again after B |
+| --- | ---: | ---: | ---: | ---: |
+| Balance | 100 | 100 | 120 | 120 |
+
+A new receipt for the same amount should pay out. An old receipt should stay paid even after a different reward. The [walkthrough](docs/First-test.md) shows how to reproduce a failure and connect your own wallet.
+
 ## Try a double payment
 
 1. Import this repository's project.godot. Open **OZTAN GameKit** in the bottom panel. Enable the plugin in Project Settings if necessary.
@@ -51,6 +61,8 @@ The verification suite starts and stops its own Godot child processes. It checks
 
 ## Türkçe
 
-Godot 4.8 ile projeyi açıp alt panelden **OZTAN GameKit** sekmesine girin. Tümünü çalıştırınca 16 yerleşik senaryo ve 4 demo senaryosu görünür. 01’i seçip hata ekleyin. Üçüncü adımda bakiye 100 yerine 120 olur. Hata filtresinden sonucu inceleyin. F5 ile örnek oyunda aynı ödülü yeniden talep etmeyi deneyin.
+Kendi projenizde denemek için [eklenti ZIP’ini](https://github.com/oztan-dev/gamekit/releases/download/v1.0.0/oztan-gamekit-1.0.0.zip) indirin ve [tek dosyalık W01 örneğini](docs/First-test.md) çalıştırın. A, A, B, A sırasıyla gelen dört bildirim iki ayrı ödül vermeli.
+
+Depodaki demoyu denemek için Godot 4.8 ile projeyi açıp alt panelden **OZTAN GameKit** sekmesine girin. Tümünü çalıştırınca 16 yerleşik senaryo ve 4 demo senaryosu görünür. 01’i seçip hata ekleyin. Üçüncü adımda bakiye 100 yerine 120 olur. Hata filtresinden sonucu inceleyin. F5 ile örnek oyunda aynı ödülü yeniden talep etmeyi deneyin.
 
 Kendi oyununuzda yalnızca eklenti klasörünü kopyalayın. Oyun kodunuzu sınamak için yukarıdaki provider ayarını kendi test betiğinize yönlendirin. Gerçek oyuncu kayıtları yerine geçici veri kullanın.
