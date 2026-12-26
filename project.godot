@@ -1,0 +1,13 @@
+config_version=5
+[application]
+config/name="OZTAN GameKit"
+run/main_scene="res://demo/lantern_post.tscn"
+[display]
+window/size/viewport_width=1080
+window/size/viewport_height=620
+[oztan_gamekit]
+provider="res://demo/provider.gd"
+[editor_plugins]
+enabled=PackedStringArray("res://addons/oztan_gamekit/plugin.cfg")
+[rendering]
+renderer/rendering_method="gl_compatibility"
